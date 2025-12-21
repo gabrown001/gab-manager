@@ -13,11 +13,6 @@ Maven Dependency
   <artifactId>gab-manager</artifactId>
   <version>1.0.0-SNAPSHOT</version>
 </dependency>
-<dependency>
-   <groupId>com.gabstudios</groupId>
-   <artifactId>gab-validate</artifactId>
-   <version>1.0.0-SNAPSHOT</version>
-</dependency>
 ```
 
 Build
@@ -28,7 +23,7 @@ Required
 ---------
 This project requires the following: 
 
-    * Java 11
+    * Java 17
     * Maven
 
 Usage
@@ -43,7 +38,7 @@ Check the project [wiki].
 
 Copyright
 -------
-[Copyright 2019 Gregory Brown]
+[Copyright 2019-2025 Gregory Brown]
 
 
 License
@@ -56,6 +51,6 @@ Feedback
 Comments and feedback are greatly appreciated!!!
 
 
-[Copyright 2019 Gregory Brown]: https://github.com/gab-studios/gab-manager/tree/master/COPYRIGHT.md
+[Copyright 2019-2025 Gregory Brown]: https://github.com/gab-studios/gab-manager/tree/master/COPYRIGHT.md
 [Apache v2.0 License]: https://github.com/gab-studios/gab-manager/tree/master/LICENSE.md
 [wiki]: https://github.com/gab-studios/gab-manager/wiki
