@@ -1,6 +1,6 @@
 /*****************************************************************************************
  *
- * Copyright 2019 Gregory Brown. All Rights Reserved.
+ * Copyright 2019-2025 Gregory Brown. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License. You may obtain a copy of
@@ -22,7 +22,7 @@ package com.gabstudios.manager;
 /**
  * This exception is thrown when a method is called on either a closed Manager or Manager's child.
  *
- * @author Gregory Brown (sysdevone)
+ * @author G Brown
  */
 public class ManagerClosedException extends ManagerException {
 

@@ -1,6 +1,6 @@
 /*****************************************************************************************
  *
- * Copyright 2019 Gregory Brown. All Rights Reserved.
+ * Copyright 2019-2025 Gregory Brown. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License. You may obtain a copy of
@@ -20,6 +20,14 @@ package com.gabstudios.manager;
 
 import java.util.Set;
 
+/**
+ * This interface defines a Manager that can create and manage Manageable children.
+ *
+ * @author G Brown
+ *
+ * @param <C>
+ *            The class type that extends Manageable.
+ */
 public abstract interface Manager<C extends Manageable> {
 
     /**

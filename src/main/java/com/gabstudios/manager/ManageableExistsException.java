@@ -1,6 +1,6 @@
 /*****************************************************************************************
  *
- * Copyright 2019 Gregory Brown. All Rights Reserved.
+ * Copyright 2019-2025 Gregory Brown. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License. You may obtain a copy of
@@ -23,7 +23,7 @@ package com.gabstudios.manager;
  * This type of exception is caused by an application business related error within the system. This is considered a
  * recoverable issue and not necessarily an error.
  *
- * @author Gregory Brown (sysdevone)
+ * @author G Brown
  */
 public class ManageableExistsException extends Exception {
 

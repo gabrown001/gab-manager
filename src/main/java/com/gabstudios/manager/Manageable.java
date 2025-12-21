@@ -1,6 +1,6 @@
 /*****************************************************************************************
  *
- * Copyright 2019 Gregory Brown. All Rights Reserved.
+ * Copyright 2019-2025 Gregory Brown. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License. You may obtain a copy of
@@ -22,7 +22,7 @@ package com.gabstudios.manager;
 /**
  * An interface to implement if an object is to be managed by the <code>Manager</code>.
  *
- * @author Gregory Brown (sysdevone)
+ * @author G Brown
  */
 public abstract interface Manageable {
 
