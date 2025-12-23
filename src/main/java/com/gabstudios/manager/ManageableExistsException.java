@@ -51,7 +51,7 @@ public class ManageableExistsException extends Exception {
      *            An instance of <code>Throwable</code>.
      */
     public ManageableExistsException(final String message, final Throwable throwable) {
-        super(message, null);
+        super(message, throwable);
     }
 
 }

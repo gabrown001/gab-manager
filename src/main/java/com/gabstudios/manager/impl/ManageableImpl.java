@@ -162,8 +162,10 @@ public class ManageableImpl implements Manageable {
         builder.append(this._isClosed);
         builder.append(", _key=");
         builder.append(this._key);
-        builder.append(", _parent=");
-        builder.append(this._parent.getClass());
+        if (_parent != null) {
+            builder.append(", _parent=");
+            builder.append(this._parent.getClass());
+        }
         builder.append("]");
         return builder.toString();
     }

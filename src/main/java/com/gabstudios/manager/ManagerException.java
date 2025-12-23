@@ -51,7 +51,7 @@ public class ManagerException extends RuntimeException {
      *            An instance of <code>Throwable</code>.
      */
     public ManagerException(final String message, final Throwable throwable) {
-        super(message, null);
+        super(message, throwable);
     }
 
 }
