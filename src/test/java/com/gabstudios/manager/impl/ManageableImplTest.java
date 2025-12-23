@@ -26,6 +26,7 @@ import org.junit.jupiter.api.Test;
 import com.gabstudios.manager.Manageable;
 import com.gabstudios.manager.ManageableExistsException;
 import com.gabstudios.manager.Manager;
+import com.gabstudios.manager.ManagerClosedException;
 
 /**
  * Test class for the <code>Manager</code>
@@ -129,6 +130,36 @@ public class ManageableImplTest {
         } catch (final ManageableExistsException e) {
             Assertions.fail(e.toString());
         }
+    }
+
+    @Test
+    public void testInitializeAndCloseBehavior() {
+        final Manager<ManageableImpl> manager = new ManagerImpl<>();
+        final ManageableImpl child = new ManageableImpl();
+
+        // positive initialize
+        child.initialize(manager, "k1");
+        Assertions.assertEquals("k1", child.getKey());
+        Assertions.assertEquals(manager.getClass(), child.getParent().getClass());
+        Assertions.assertNotNull(child.toString());
+
+        // close and validate negative behavior
+        child.close();
+        // toString should not NPE
+        Assertions.assertNotNull(child.toString());
+
+        // getParent should throw after close
+        Assertions.assertThrows(ManagerClosedException.class, () -> child.getParent());
+    }
+
+    @Test
+    public void testInitializeInvalidArguments() {
+        final Manager<ManageableImpl> manager = new ManagerImpl<>();
+        final ManageableImpl child = new ManageableImpl();
+
+        Assertions.assertThrows(IllegalArgumentException.class, () -> child.initialize(null, "k"));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> child.initialize(manager, null));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> child.initialize(manager, ""));
     }
 
 }

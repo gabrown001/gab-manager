@@ -60,4 +60,60 @@ public class ManagerImplNegativeTest {
         }
     }
 
+    @Test
+    public void testCreateWithNullClassName() {
+        final ManagerImpl<ManageableImpl> mgr = new ManagerImpl<>();
+        Assertions.assertThrows(IllegalArgumentException.class, () -> mgr.create((String) null));
+    }
+
+    @Test
+    public void testCreateWithEmptyKey() {
+        final ManagerImpl<ManageableImpl> mgr = new ManagerImpl<>();
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> mgr.create("", "com.gabstudios.manager.impl.ManageableImpl"));
+    }
+
+    @Test
+    public void testCreateWithTooLongKey() {
+        final ManagerImpl<ManageableImpl> mgr = new ManagerImpl<>();
+        final int len = ManagerImpl.KEY_MAX_LENGTH + 10;
+        final StringBuilder sb = new StringBuilder(len);
+        for (int i = 0; i < len; i++) {
+            sb.append('a');
+        }
+        final String longKey = sb.toString();
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> mgr.create(longKey, "com.gabstudios.manager.impl.ManageableImpl"));
+    }
+
+    @Test
+    public void testGetWithNullKey() {
+        final ManagerImpl<ManageableImpl> mgr = new ManagerImpl<>();
+        Assertions.assertThrows(IllegalArgumentException.class, () -> mgr.get(null));
+    }
+
+    @Test
+    public void testContainsWithNullKey() {
+        final ManagerImpl<ManageableImpl> mgr = new ManagerImpl<>();
+        Assertions.assertThrows(IllegalArgumentException.class, () -> mgr.containsChild(null));
+    }
+
+    @Test
+    public void testCloseChildWithNullKey() {
+        final ManagerImpl<ManageableImpl> mgr = new ManagerImpl<>();
+        Assertions.assertThrows(IllegalArgumentException.class, () -> mgr.closeChild(null));
+    }
+
+    @Test
+    public void testDuplicateKeyThrows() {
+        final ManagerImpl<ManageableImpl> mgr = new ManagerImpl<>();
+        try {
+            mgr.create("dup", ManageableImpl.class);
+        } catch (final ManageableExistsException e) {
+            Assertions.fail(e.toString());
+        }
+
+        Assertions.assertThrows(ManageableExistsException.class, () -> mgr.create("dup", ManageableImpl.class));
+    }
+
 }

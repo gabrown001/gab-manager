@@ -17,9 +17,11 @@
 package com.gabstudios.manager.impl;
 
 import java.lang.reflect.InvocationTargetException;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.gabstudios.manager.Manageable;
 import com.gabstudios.manager.ManageableExistsException;
@@ -111,7 +113,7 @@ public class ManagerImpl<C extends Manageable> implements Manager<C> {
      * initializes the children table.
      */
     public ManagerImpl() {
-        this._children = new HashMap<>();
+        this._children = new ConcurrentHashMap<>();
         this._isClosed = false;
     }
 
@@ -137,17 +139,29 @@ public class ManagerImpl<C extends Manageable> implements Manager<C> {
     public void close() {
         if (this.isClosed()) {
             throw (new ManagerClosedException("The Manager has been closed and may not be used."));
-        } else {
+        }
 
-            // close children.
-            final Set<String> keys = this.getKeys();
-            for (final String key : keys) {
-                this.closeChild(key);
-            }
-            assert (this._children.size() == 0) : "The child table should be empty.";
-
+        // Atomically remove children and mark this manager closed so
+        // child.close() won't attempt to call back into the manager.
+        final List<C> childrenToClose;
+        synchronized (this) {
+            childrenToClose = new ArrayList<>(this._children.values());
+            this._children.clear();
             this._isClosed = true;
         }
+
+        // Close removed children outside synchronized block to avoid long holds.
+        for (final C child : childrenToClose) {
+            try {
+                if (child != null) {
+                    child.close();
+                }
+            } catch (final RuntimeException e) {
+                // Intentionally ignore exceptions from child close to ensure best-effort cleanup.
+            }
+        }
+
+        assert (this._children.size() == 0) : "The child table should be empty.";
     }
 
     /*
@@ -219,10 +233,18 @@ public class ManagerImpl<C extends Manageable> implements Manager<C> {
      */
     @Override
     public C create(final String key, final String className) throws ManageableExistsException {
-        if (key == null || key.isEmpty()) {
+        if (this.isClosed()) {
+            throw (new ManagerClosedException("This manager is closed and unable to process calls."));
+        } else if (key == null || key.isEmpty()) {
             throw (new IllegalArgumentException("The key parameter is null or empty."));
+        } else if (key.length() > ManagerImpl.KEY_MAX_LENGTH) {
+            throw (new IllegalArgumentException(
+                    "The key parameters length is greater than " + ManagerImpl.KEY_MAX_LENGTH));
         } else if (className == null || className.isEmpty()) {
             throw (new IllegalArgumentException("The className parameter is null or empty."));
+        } else if (className.length() > ManagerImpl.CLASS_NAME_MAX_LENGTH) {
+            throw (new IllegalArgumentException(
+                    "The key parameters length is greater than " + ManagerImpl.CLASS_NAME_MAX_LENGTH));
         } else {
             final C child = this.loadAndStoreManageable(key, className);
             child.initialize(this, key);
@@ -244,11 +266,8 @@ public class ManagerImpl<C extends Manageable> implements Manager<C> {
             throw (new IllegalArgumentException(
                     "The key parameters length is greater than " + ManagerImpl.KEY_MAX_LENGTH));
         } else {
-            // TODO - can make max length check based on the max length of a registered key.
-
             final C child = this._children.get(key);
             return (child);
-
         }
     }
 
